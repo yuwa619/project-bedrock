@@ -98,6 +98,11 @@ The Terraform stack creates a GitHub OIDC role named `project-bedrock-gha`. In G
 - Pushes to `main` run `terraform plan`, reject plans containing delete actions, then apply behind the `production` environment gate.
 - CI never runs `terraform destroy`.
 
+Verified CI/CD evidence:
+
+- [Pull request #1 with successful Terraform Plan and automated plan comment](https://github.com/yuwa619/project-bedrock/pull/1)
+- [Successful Terraform Apply after merge to main](https://github.com/yuwa619/project-bedrock/actions/runs/27976519080)
+
 ## Verification Commands
 
 See `docs/verification.md` for the full checklist. Key checks:
@@ -117,12 +122,12 @@ After apply, retrieve the `bedrock-dev-view` credentials from sensitive Terrafor
 
 ```sh
 cd terraform
-terraform output -raw developer_access_key_id
-terraform output -raw developer_secret_access_key
-terraform output -raw developer_console_password
+printf '%s\n' "$(terraform output -raw developer_access_key_id)"
+printf '%s\n' "$(terraform output -raw developer_secret_access_key)"
+printf '%s\n' "$(terraform output -raw developer_console_password)"
 ```
 
-Do not paste these values into source files, issues, logs or documentation.
+The `printf` wrapper adds a newline so the shell prompt is not mistaken for part of a credential. Do not paste these values into source files, issues, logs or public documentation.
 
 Bucket note for grading: the required bucket stem is preserved, but the final bucket is lowercase: `bedrock-assets-alt-soe-025-3673`.
 

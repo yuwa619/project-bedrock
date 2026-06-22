@@ -66,9 +66,9 @@ Retrieve credentials safely:
 
 ```sh
 cd terraform
-terraform output -raw developer_access_key_id
-terraform output -raw developer_secret_access_key
-terraform output -raw developer_console_password
+printf '%s\n' "$(terraform output -raw developer_access_key_id)"
+printf '%s\n' "$(terraform output -raw developer_secret_access_key)"
+printf '%s\n' "$(terraform output -raw developer_console_password)"
 ```
 
 Configure a temporary profile for `bedrock-dev-view`, then verify:
