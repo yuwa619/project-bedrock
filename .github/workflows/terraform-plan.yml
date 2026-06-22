@@ -2,11 +2,7 @@ name: Terraform Plan
 
 on:
   pull_request:
-    paths:
-      - "terraform/**"
-      - "lambda/**"
-      - "helm/**"
-      - ".github/workflows/terraform-plan.yml"
+  workflow_dispatch:
 
 permissions:
   id-token: write
@@ -51,6 +47,7 @@ jobs:
           terraform show -no-color tfplan > tfplan.txt
 
       - name: Post plan comment
+        if: github.event_name == 'pull_request'
         uses: actions/github-script@v7
         with:
           script: |
